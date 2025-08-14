@@ -1,14 +1,22 @@
 "use client";
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import LatestServiceV1Data from '@/jsonData/latestService/LatestServiceV1Data.json'
 import SingleLatestServiceV1 from './SingleLatestServiceV1';
 import {motion} from "framer-motion";
 
 const LatestServiceV1 = ({ partial = true }) => {
+    const [isClient, setIsClient] = useState(false);
+
+    useEffect(() => {
+        setIsClient(true);
+    }, []);
+
+    if (!isClient) return null;
+
     return (
         <>
 
-            <div className="latest-service-area style-1">
+            <div className="latest-service-area style-1 pb-0">
                 <div className="container">
                     {partial ?
                         <>

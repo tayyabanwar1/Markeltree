@@ -14,7 +14,7 @@ const ContactContent = () => {
                         </div>
                         <div className="col-lg-12">
                             <div className="comment-respond mt-0">
-                                <h2 className="title mb-4">Get in touch with us</h2>
+                                <h1 className="title mb-4">Get in touch with us</h1>
                                 <ContactForm />
                             </div>
 

@@ -1,21 +1,31 @@
 "use client";
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from "next/link";
-import Slider from 'react-slick';
+import dynamic from 'next/dynamic';
 import TestimonialV3Data from '@/jsonData/testimonial/TestimonialV3Data.json'
 import SingleTestimonialV3 from './SingleTestimonialV3';
 import {motion} from "framer-motion";
 
-const TestimonialV3 = () => {
+const Slider = dynamic(() => import('react-slick'), { ssr: false });
 
-    const sliderRef = useRef<Slider>(null);
+const TestimonialV3 = () => {
+    const [isClient, setIsClient] = useState(false);
+    const sliderRef = useRef<any>(null); // Updated to use 'any' for compatibility
+
+    useEffect(() => {
+        setIsClient(true);
+    }, []);
 
     const handlePrevious = () => {
-        sliderRef.current?.slickPrev();
+        if (sliderRef.current) {
+            sliderRef.current.slickPrev();
+        }
     };
 
     const handleNext = () => {
-        sliderRef.current?.slickNext();
+        if (sliderRef.current) {
+            sliderRef.current.slickNext();
+        }
     };
 
     const settings = {
@@ -41,57 +51,61 @@ const TestimonialV3 = () => {
             <div className="testimonial-slider-area style-3">
                 <div className="container">
                     <div className="row">
-                        <motion.div
-                            className="col-12"
-                            initial={{ y: -50, opacity: 0 }}
-                            whileInView={{ y: 0, opacity: 1 }}
-                            viewport={{ once: true, amount: 0.2 }}
-                            transition={{ delay: 0.1, duration: 1.5, ease: "easeOut" }}
-                        >
-                            <div className="te-section-title left-align-title">
-                                <div className="te-section-content">
-                                    <div>
-                                        <span className="short-title only-divider">Testimonial</span>
+                        {isClient && (
+                            <motion.div
+                                className="col-12"
+                                initial={{ y: -50, opacity: 0 }}
+                                whileInView={{ y: 0, opacity: 1 }}
+                                viewport={{ once: true, amount: 0.2 }}
+                                transition={{ delay: 0.1, duration: 1.5, ease: "easeOut" }}
+                            >
+                                <div className="te-section-title left-align-title">
+                                    <div className="te-section-content">
+                                        <div>
+                                            <span className="short-title only-divider">Testimonial</span>
+                                        </div>
+                                        <h2 className="title">Accelerating Your Digital <br />Transformation</h2>
                                     </div>
-                                    <h2 className="title">Accelerating Your Digital <br />Transformation</h2>
-                                </div>
-                                <div className="te-section-desc">
-                                    <div className="te-slider-btn-wrapper">
-                                        <Link
-                                            href="#"
-                                            onClick={(e) => {
-                                                e.preventDefault();
-                                                handlePrevious();
-                                            }}
-                                            className="te-slider-nav te-slider-prev"
-                                            id="testimonial_slider_prev"
-                                        >
-                                            <i className="fa-solid fa-arrow-left"></i>
-                                        </Link>
+                                    <div className="te-section-desc">
+                                        <div className="te-slider-btn-wrapper">
+                                            <Link
+                                                href="#"
+                                                onClick={(e) => {
+                                                    e.preventDefault();
+                                                    handlePrevious();
+                                                }}
+                                                className="te-slider-nav te-slider-prev"
+                                                id="testimonial_slider_prev"
+                                            >
+                                                <i className="fa-solid fa-arrow-left"></i>
+                                            </Link>
 
-                                        <Link
-                                            href="#"
-                                            onClick={(e) => {
-                                                e.preventDefault();
-                                                handleNext();
-                                            }}
-                                            className="te-slider-nav te-slider-next"
-                                            id="testimonial_slider_next"
-                                        >
-                                            <i className="fa-solid fa-arrow-right"></i>
-                                        </Link>
+                                            <Link
+                                                href="#"
+                                                onClick={(e) => {
+                                                    e.preventDefault();
+                                                    handleNext();
+                                                }}
+                                                className="te-slider-nav te-slider-next"
+                                                id="testimonial_slider_next"
+                                            >
+                                                <i className="fa-solid fa-arrow-right"></i>
+                                            </Link>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        </motion.div>
+                            </motion.div>
+                        )}
                         <div className="te-testimonial-slider-wrapper" id="testimonial_one">
-                            <Slider {...settings} ref={sliderRef}>
-                                {TestimonialV3Data.map(testimonial =>
-                                    <div key={testimonial.id}>
-                                        <SingleTestimonialV3 testimonial={testimonial} key={testimonial.id} />
-                                    </div>
-                                )}
-                            </Slider>
+                            {isClient && (
+                                <Slider {...settings}>
+                                    {TestimonialV3Data.map(testimonial =>
+                                        <div key={testimonial.id}>
+                                            <SingleTestimonialV3 testimonial={testimonial} key={testimonial.id} />
+                                        </div>
+                                    )}
+                                </Slider>
+                            )}
                         </div>
                     </div>
                 </div>

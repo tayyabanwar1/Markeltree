@@ -45,7 +45,7 @@ const HeaderV1 = () => {
 
     return (
         <>
-            <header className="header-area style-1">
+            <header className="header-area style-2">
                 <div className={`te-header-menu-area te-sticky-header ${isSticky ? "te-sticky_menu" : ""}`}>
                     <div className="container">
                         <div className="row">

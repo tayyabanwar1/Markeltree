@@ -4,11 +4,14 @@ import AboutV1 from '@/components/about/AboutV1';
 import ProcessV1 from '@/components/process/ProcessV1';
 import TestimonialV3 from '@/components/testimonial/TestimonialV3';
 import AboutV2 from "@/components/about/AboutV2";
-import AboutV3 from "@/components/about/AboutV3";
+import AboutV4 from "@/components/about/AboutV4";
 import NewsLetterV1 from "@/components/newLetter/NewsLetterV1";
 import ClientLayout from "@/components/layouts/ClientLayout";
 
 import FaqV1 from '@/components/faq/FaqV1';
+import AboutV3 from '@/components/about/AboutV3';
+import AboutV5 from '@/components/about/AboutV5';
+import AboutV6 from '@/components/about/AboutV6';
 
 const About = () => {
     return (
@@ -25,11 +28,14 @@ const About = () => {
             <AboutV2 />
             <AboutV1 />
             <ProcessV1 />
-            <FaqV1 />
-            <AboutV3 />
-           <br /><br />
-            <NewsLetterV1 />
-            <TestimonialV3 />
+        <FaqV1 />
+        <br /><br />
+        <AboutV4 /><br /><br />
+        <AboutV5 /><br /><br />
+        <AboutV6 />
+        <br /><br />
+        <NewsLetterV1 />
+        <TestimonialV3 />
         </ClientLayout>
     );
 };

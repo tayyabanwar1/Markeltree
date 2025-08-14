@@ -3352,7 +3352,7 @@ body.admin-bar .te-header-menu-area.te-sticky_menu {
 .banner-area {
   position: relative; }
   .banner-area.style-1 {
-    padding-top: 210px;
+    padding-top: 135px;
     padding-bottom: 90px; }
     @media (max-width: 991px) {
       .banner-area.style-1 {
@@ -8547,7 +8547,9 @@ ul.children {
   overflow: hidden; }
 
 .banner-area.style-2 {
-  padding-top: 190px; }
+    padding-top: 250px;
+    padding-bottom: 200px;
+}
   @media only screen and (min-width: 0px) and (max-width: 767px) {
     .banner-area.style-2 {
       padding-top: 130px; } }

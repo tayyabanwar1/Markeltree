@@ -13,7 +13,7 @@
     
     {
         "id": 2,
-        "icon": "/images/icon/info-card/v-3/icon-2.png",
+        "icon": "/images/icon/info-card/v-3/icon-1.png",
         "title": "Game Development",
         "text": "Creating immersive gaming experiences with cutting-edge technology and creative excellence.",
         "category": "Game Development",
@@ -23,7 +23,7 @@
     },
     {
         "id": 3,
-        "icon": "/images/icon/info-card/v-3/icon-3.png",
+        "icon": "/images/icon/info-card/v-3/icon-1.png",
         "title": "Software Solutions",
         "text": "Giving the public our veteran skill sets regarding application modernization, along with particular industry-oriented digital toolkits.",
         "category": "Software Development",
@@ -33,7 +33,7 @@
     },
     {
         "id": 4,
-        "icon": "/images/icon/info-card/v-3/icon-4.png",
+        "icon": "/images/icon/info-card/v-3/icon-1.png",
         "title": "Mobile App Development",
         "text": "Concerning front-end development for mobile applications, we deliver reconstructed as well as new and original apps using React Native, Flutter, Swift, etc.",
         "category": "Mobile Development",
@@ -43,7 +43,7 @@
     },
     {
         "id": 5,
-        "icon": "/images/icon/info-card/v-3/icon-5.png",
+        "icon": "/images/icon/info-card/v-3/icon-1.png",
         "title": "Custom Web Development",
         "text": "We create powerful, user-friendly mobile applications that help businesses connect with their customers and streamline operations.",
         "category": "Web Development",

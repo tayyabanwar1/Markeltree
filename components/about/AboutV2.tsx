@@ -80,10 +80,10 @@ const AboutV2 = () => {
                           Our Software Company in United States provides our
                           clients with the latest technologies, carefully
                           crafted to keep pace with the rapid evolution of the
-                          world. We don't focus on selling services. Innovative
+                          world. We don&apos;t focus on selling services. Innovative
                           and excellent solutions are where our long-term goals
-                          are driven towards. At our company, software isn't
-                          just coded; it's also designed, tested, refined, and
+                          are driven towards. At our company, software isn&apos;t
+                          just coded; it&apos;s also designed, tested, refined, and
                           enhanced. Every project, from financial technology
                           platforms to video games, is viewed as a unique
                           opportunity to achieve results and shape the future.

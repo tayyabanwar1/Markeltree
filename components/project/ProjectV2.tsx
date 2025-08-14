@@ -1,5 +1,5 @@
 "use client";
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import ProjectV2Data from '@/jsonData/project/ProjectV2Data.json'
 import SingleProjectV2Item from './SingleProjectV2Item'
 import Pagination from "../others/Pagination";
@@ -11,6 +11,13 @@ type ProjectV2Props = {
 };
 
 const ProjectV2 = ({style, partial = true } : ProjectV2Props ) => {
+    const [isClient, setIsClient] = useState(false);
+
+    useEffect(() => {
+        setIsClient(true);
+    }, []);
+
+    if (!isClient) return null;
 
     return (
         <>
@@ -72,9 +79,9 @@ const ProjectV2 = ({style, partial = true } : ProjectV2Props ) => {
                             </>
                             :
                             <>
-                                <div className="col-12">
+                                {/* <div className="col-12">
                                     <Pagination alignment="justify-content-center"/>
-                                </div>
+                                </div> */}
                             </>
                         }
 

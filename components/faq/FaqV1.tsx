@@ -1,5 +1,5 @@
 "use client";
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Image from "next/image";
 import FaqV1Data from '@/jsonData/faq/FaqV1Data.json'
 import SingleFaqAccordion from './SingleFaqAccordion';
@@ -7,6 +7,14 @@ import {motion} from "framer-motion";
 
 
 const FaqV1 = () => {
+    const [isClient, setIsClient] = useState(false);
+
+    useEffect(() => {
+        setIsClient(true);
+    }, []);
+
+    if (!isClient) return null;
+
     return (
         <>
             <div className="faq-area style-1">
